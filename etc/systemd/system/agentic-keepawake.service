@@ -1,0 +1,5 @@
+[Unit]
+Description=Keep machine awake (block sleep/idle/lid/suspend key)
+
+[Service]
+ExecStart=/usr/bin/systemd-inhibit --what=sleep:idle:handle-lid-switch:handle-suspend-key --who=agentic-keepawake --why="manual keep-awake" sleep infinity

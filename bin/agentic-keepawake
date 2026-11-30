@@ -1,0 +1,16 @@
+#!/bin/bash
+# agentic-keepawake on  : keep machine awake + turn all displays off
+# agentic-keepawake off : allow sleep again + turn displays back on
+set -e
+case "${1:-on}" in
+  on)  sudo systemctl start agentic-keepawake; dpms=off ;;
+  off) sudo systemctl stop agentic-keepawake;  dpms=on ;;
+  *) echo "usage: agentic-keepawake [on|off]"; exit 1 ;;
+esac
+# Find whichever kwin_wayland owns the screen (greeter or a user session)
+pid=$(pgrep -n kwin_wayland)
+uid=$(stat -c %u /proc/$pid)
+rt=/run/user/$uid
+sock=$(sudo ls "$rt" | grep -m1 '^wayland-[0-9]*$')
+sudo -u "#$uid" XDG_RUNTIME_DIR=$rt WAYLAND_DISPLAY=$sock kscreen-doctor --dpms $dpms
+echo "agentic-keepawake: $(systemctl is-active agentic-keepawake), displays: $dpms"
