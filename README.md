@@ -28,9 +28,31 @@ the console.
 ```
 bin/agentic-keepawake                          # the on/off script
 etc/systemd/system/agentic-keepawake.service   # the inhibitor service
+Makefile                                       # install/uninstall (PREFIX, DESTDIR)
+PKGBUILD                                       # Arch Linux package (-git)
 ```
 
 ## Install
+
+### Arch Linux
+
+```sh
+makepkg -si
+```
+
+This builds `agentic-keepawake-git` from the latest commit on GitHub and installs
+the script to `/usr/bin` and the unit to `/usr/lib/systemd/system`.
+
+### With make
+
+```sh
+sudo make install                 # PREFIX=/usr by default
+sudo systemctl daemon-reload
+```
+
+`make install` respects `PREFIX`, `BINDIR`, `UNITDIR` and `DESTDIR`.
+
+### By hand
 
 ```sh
 sudo install -Dm644 etc/systemd/system/agentic-keepawake.service \

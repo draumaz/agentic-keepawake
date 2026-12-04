@@ -1,0 +1,6 @@
+# makepkg artifacts
+/agentic-keepawake/
+/src/
+/pkg/
+*.pkg.tar*
+*.log
