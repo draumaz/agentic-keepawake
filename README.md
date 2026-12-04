@@ -4,7 +4,7 @@ Keep a Linux machine awake with its displays off, so long-running agent sessions
 (Claude Code, builds, downloads, remote work) can keep going while the screens stay
 dark.
 
-One command does both jobs:
+One command does both jobs. Run it with no argument to toggle between them:
 
 - **`agentic-keepawake on`** starts a systemd service that holds a `systemd-inhibit`
   lock against sleep, idle, the lid switch and the suspend key, then turns every
@@ -68,7 +68,7 @@ and stopped on demand.
 ## Usage
 
 ```sh
-agentic-keepawake        # same as "on"
+agentic-keepawake        # toggle: on if off, off if on
 agentic-keepawake on     # block sleep, displays off
 agentic-keepawake off    # allow sleep, displays on
 ```

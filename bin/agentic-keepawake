@@ -1,11 +1,16 @@
 #!/bin/bash
-# agentic-keepawake on  : keep machine awake + turn all displays off
-# agentic-keepawake off : allow sleep again + turn displays back on
+# agentic-keepawake        : toggle (on if inactive, off if active)
+# agentic-keepawake on     : keep machine awake + turn all displays off
+# agentic-keepawake off    : allow sleep again + turn displays back on
 set -e
-case "${1:-on}" in
+mode=${1:-toggle}
+if [ "$mode" = toggle ]; then
+  if systemctl is-active --quiet agentic-keepawake; then mode=off; else mode=on; fi
+fi
+case "$mode" in
   on)  sudo systemctl start agentic-keepawake; dpms=off ;;
   off) sudo systemctl stop agentic-keepawake;  dpms=on ;;
-  *) echo "usage: agentic-keepawake [on|off]"; exit 1 ;;
+  *) echo "usage: agentic-keepawake [on|off|toggle]"; exit 1 ;;
 esac
 # Find whichever kwin_wayland owns the screen (greeter or a user session)
 pid=$(pgrep -n kwin_wayland)
